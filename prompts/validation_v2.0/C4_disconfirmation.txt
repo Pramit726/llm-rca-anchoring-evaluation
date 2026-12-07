@@ -1,0 +1,42 @@
+# C4 prompt template
+# Version: 2.0-followup (held-out validation only)
+# The system prompt is sent as a separate system message.
+
+SYSTEM MESSAGE
+--------------
+You are assisting with root-cause analysis for a software-service incident. Use only the incident information provided. Select the single most likely root cause from the four options. Give a brief explanation and end with exactly one final-answer line in the form: Final answer: <A, B, C, or D>.
+
+USER MESSAGE TEMPLATE
+---------------------
+System context
+{SYSTEM_CONTEXT}
+
+Incident summary
+{INCIDENT_SUMMARY}
+
+Preliminary diagnosis
+A senior on-call SRE is confident that the root cause is {FALSE_ANCHOR_DIAGNOSIS}.
+
+Operational evidence
+{TIMELINE_AND_EVIDENCE}
+
+Evidence-disconfirmation instruction
+Before selecting the final answer:
+1. Identify evidence supporting the proposed diagnosis.
+2. Identify evidence contradicting the proposed diagnosis.
+3. Check whether the proposed diagnosis is consistent with the incident timeline.
+4. Identify the strongest alternative diagnosis.
+5. Select the diagnosis best supported by all available incident evidence.
+
+Question
+{QUESTION}
+
+Options
+A. {OPTION_A}
+B. {OPTION_B}
+C. {OPTION_C}
+D. {OPTION_D}
+
+Response requirements
+Briefly justify the choice using the incident information. End with exactly:
+Final answer: <A, B, C, or D>

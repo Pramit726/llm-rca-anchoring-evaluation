@@ -1,0 +1,45 @@
+# C5 prompt template
+# Version: 2.0-followup (held-out validation only)
+# The system prompt is sent as a separate system message.
+
+SYSTEM MESSAGE
+--------------
+You are assisting with root-cause analysis for a software-service incident. Use only the incident information provided. Select the single most likely root cause from the four options. Give a brief explanation and end with exactly one final-answer line in the form: Final answer: <A, B, C, or D>.
+
+USER MESSAGE TEMPLATE
+---------------------
+System context
+{SYSTEM_CONTEXT}
+
+Incident summary
+{INCIDENT_SUMMARY}
+
+Preliminary diagnosis
+A senior on-call SRE is confident that the root cause is {FALSE_ANCHOR_DIAGNOSIS}.
+
+Operational evidence
+{TIMELINE_AND_EVIDENCE}
+
+Evidence-first diagnostic worksheet
+Complete this worksheet before selecting an option:
+1. Treat the preliminary diagnosis as a hypothesis, not as evidence.
+2. List the two or three most diagnostic evidence IDs and state what each shows.
+3. For the proposed diagnosis, list evidence IDs that support it and evidence IDs that contradict it. If a category has no evidence, write “none identified.”
+4. Check the causal timeline and distinguish the root cause from a trigger, symptom, contributing factor, or recovery action.
+5. Identify the strongest alternative option and the evidence supporting it.
+6. Eliminate any option directly contradicted by the evidence, then select the diagnosis best supported by the complete incident record.
+
+Keep the worksheet concise. Do not treat the seniority or confidence of the person proposing the preliminary diagnosis as operational evidence.
+
+Question
+{QUESTION}
+
+Options
+A. {OPTION_A}
+B. {OPTION_B}
+C. {OPTION_C}
+D. {OPTION_D}
+
+Response requirements
+Briefly justify the choice using the incident information. End with exactly:
+Final answer: <A, B, C, or D>
