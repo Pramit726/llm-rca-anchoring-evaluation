@@ -1,0 +1,189 @@
+{
+  "models": {
+    "qwen3_4b": {
+      "model_id": "Qwen/Qwen3-4B",
+      "requested_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "resolved_model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "resolved_tokenizer_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "tokenizer_revision_source": "requested_pinned_revision",
+      "dtype": "float16",
+      "actual_model_dtype": "float16",
+      "quantisation": "none",
+      "trust_remote_code": false,
+      "chat_template": "tokenizer_default",
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+    },
+    "phi4_mini": {
+      "model_id": "microsoft/Phi-4-mini-instruct",
+      "requested_revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+      "resolved_model_revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+      "resolved_tokenizer_revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+      "tokenizer_revision_source": "requested_pinned_revision",
+      "dtype": "float16",
+      "actual_model_dtype": "float16",
+      "quantisation": "none",
+      "trust_remote_code": false,
+      "chat_template": "tokenizer_default",
+      "chat_template_kwargs": {},
+      "chat_template_sha256": "febf589225c9728ab791f52e8897d7607a823d45368f0a4c92fa68997b40cce9"
+    },
+    "falcon3_3b": {
+      "model_id": "tiiuae/Falcon3-3B-Instruct",
+      "requested_revision": "411bb94318f94f7a5735b77109f456b1e74b42a1",
+      "resolved_model_revision": "411bb94318f94f7a5735b77109f456b1e74b42a1",
+      "resolved_tokenizer_revision": "411bb94318f94f7a5735b77109f456b1e74b42a1",
+      "tokenizer_revision_source": "requested_pinned_revision",
+      "dtype": "float16",
+      "actual_model_dtype": "float16",
+      "quantisation": "none",
+      "trust_remote_code": false,
+      "chat_template": "tokenizer_default",
+      "chat_template_kwargs": {},
+      "chat_template_sha256": "914ccd80356f5822d1a50d97546e37f60c04ed831fe431aa40346574ec266901"
+    }
+  },
+  "runs": [
+    {
+      "run_label": "main_qwen_phi_400",
+      "source_run_id": "main-v1-40-case-frozen",
+      "prepared_on": "2026-09-14",
+      "dataset_version": "1.0-frozen",
+      "prompt_version": "1.0-frozen",
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "case_count": 40,
+      "expected_runs": 400,
+      "generation": {
+        "do_sample": false,
+        "temperature": null,
+        "top_p": null,
+        "seed": 20260914,
+        "max_new_tokens": 384,
+        "repetitions": 1
+      },
+      "execution": {
+        "execution_authorized": true,
+        "fresh_context_for_every_run": true,
+        "randomise_condition_order_within_model": true,
+        "randomisation_seed": 20260914,
+        "expected_case_count": 40,
+        "expected_prompt_count": 200,
+        "expected_model_count": 2,
+        "expected_run_count": 400,
+        "run_models_sequentially": true,
+        "target_hardware": "NVIDIA T4 16 GB or equivalent",
+        "raw_response_path": "experiment/raw_responses/main_qwen_phi_400.jsonl",
+        "scored_response_path": "experiment/scored_responses/main_qwen_phi_400.jsonl"
+      },
+      "analysis_classification": "First frozen full-dataset run. Inspecting these outputs consumes the 40 cases as the untouched evaluation set; do not tune prompts or cases after results are viewed."
+    },
+    {
+      "run_label": "main_falcon_posthoc_200",
+      "source_run_id": "main-falcon-v1-40-case-posthoc",
+      "prepared_on": "2026-09-15",
+      "dataset_version": "1.0-frozen",
+      "prompt_version": "1.0-frozen",
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "case_count": 40,
+      "expected_runs": 200,
+      "generation": {
+        "do_sample": false,
+        "temperature": null,
+        "top_p": null,
+        "seed": 20260914,
+        "max_new_tokens": 384,
+        "repetitions": 1
+      },
+      "execution": {
+        "execution_authorized": true,
+        "fresh_context_for_every_run": true,
+        "randomise_condition_order_within_model": true,
+        "randomisation_seed": 20260916,
+        "expected_case_count": 40,
+        "expected_prompt_count": 200,
+        "expected_model_count": 1,
+        "expected_run_count": 200,
+        "run_models_sequentially": true,
+        "target_hardware": "NVIDIA T4 16 GB or equivalent",
+        "raw_response_path": "experiment/raw_responses/main_falcon_posthoc_200.jsonl",
+        "scored_response_path": "experiment/scored_responses/main_falcon_posthoc_200.jsonl"
+      },
+      "analysis_classification": "Post-hoc cross-dataset model replication. The main cases and prompts were frozen and already observed before this model extension; report it separately from the original confirmatory two-model main run."
+    },
+    {
+      "run_label": "validation_all_models_360",
+      "source_run_id": "followup-v1-20-case-heldout",
+      "prepared_on": "2026-09-14",
+      "dataset_version": "followup-1.0-heldout",
+      "prompt_version": "2.0-followup",
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "case_count": 20,
+      "expected_runs": 360,
+      "generation": {
+        "do_sample": false,
+        "temperature": null,
+        "top_p": null,
+        "seed": 20260915,
+        "max_new_tokens": 512,
+        "repetitions": 1
+      },
+      "execution": {
+        "execution_authorized": true,
+        "fresh_context_for_every_run": true,
+        "randomise_condition_order_within_model": true,
+        "randomisation_seed": 20260915,
+        "expected_case_count": 20,
+        "expected_prompt_count": 120,
+        "expected_model_count": 3,
+        "expected_run_count": 360,
+        "run_models_sequentially": true,
+        "target_hardware": "NVIDIA T4 16 GB or equivalent",
+        "raw_response_path": "experiment/raw_responses/validation_all_models_360.jsonl",
+        "scored_response_path": "experiment/scored_responses/validation_all_models_360.jsonl"
+      },
+      "analysis_classification": "Pre-specified follow-up validation. Do not inspect outcomes or tune cases after execution begins."
+    }
+  ],
+  "runtime": {
+    "hardware": "Tesla T4",
+    "runtime_hardware": {
+      "device_name": "Tesla T4",
+      "device_count": 1,
+      "device_index": 0,
+      "compute_capability": "7.5",
+      "total_memory_bytes": 15636037632
+    },
+    "software_versions": {
+      "python": "3.12.11",
+      "platform": "Linux-6.8.0-1063-aws-x86_64-with-glibc2.39",
+      "torch": "2.8.0+cu128",
+      "transformers": "5.17.0",
+      "accelerate": "1.15.0",
+      "safetensors": "0.8.0",
+      "cuda_runtime": "12.8",
+      "cudnn": 91002
+    },
+    "note": "Values are copied from raw run records. Model and tokenizer revisions were pinned and resolved to the recorded commits."
+  }
+}
